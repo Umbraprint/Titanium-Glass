@@ -1,4 +1,4 @@
-/* LST AeroGlass | Revision 2 (0.2.0)
+/* LST AeroGlass | Revision 3 (0.3.0)
  * Vista Aero-inspired external CSS for Galactic / Standard.
  * Standalone replacement for Imperial Titanium Rev1; no imports or images.
  * Native layout, rank colours, status meanings and seasonal art are retained.
@@ -184,9 +184,6 @@ html body :is(.form__button--filled, .form__button--outlined,
   .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab,
   .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
-  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav__dropdown ul li > button.top-nav--right__link,
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
   .chatV2__railButton, .pagination__link,
@@ -232,9 +229,6 @@ html body :is(.form__button--filled, .form__button--outlined,
   .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab,
   .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
-  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav__dropdown ul li > button.top-nav--right__link,
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
   .chatV2__railButton, .pagination__link,
@@ -278,9 +272,6 @@ html body ::selection { background: #247766; color: #fff; }
     button[type="submit"], input[type="submit"], input[type="button"], .nav-tab__link,
     .nav-tab--active__link, .secondary-nav__tab, .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
-  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
-  .top-nav__dropdown ul li > button.top-nav--right__link,
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
   .chatV2__railButton, .pagination__link,
@@ -381,3 +372,41 @@ html body ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg,#2
 
 /* Disabled controls never retain the selected-state emitter. */
 html body :is(button,input,a,[role="button"]):is(:disabled,[aria-disabled="true"],.disabled) { --ag-light-level: 0 !important; }
+
+/* REV 3 — Vista-style dropdowns: one glass sheet, luminous labels.
+   The nonmatching ID in :is() raises specificity above the legacy glass engine.
+   Do not affect top-level navigation, menu positioning, or native rank colours. */
+html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) {
+  background: linear-gradient(145deg,#2b444beF,#13252deF 68%) !important;
+  border-color: #8eb3b680 !important;
+  box-shadow: inset 0 1px #e6ffff38, 0 8px 26px #000a !important;
+}
+html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)) {
+  --ag-light-level: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  margin-block: 0 !important;
+  color: #e7edf2 !important;
+  text-shadow: 0 1px 2px #0009, 0 0 4px #aee8dd25 !important;
+  transition: color .22s ease, text-shadow .28s ease, background-color .22s ease !important;
+}
+html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible) {
+  background: linear-gradient(90deg,#19af9517,#19af9508 75%,transparent) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #dafff6 !important;
+  text-shadow: 0 0 3px #d1fff5a0, 0 0 8px #48e6c6d9, 0 0 15px #19af9590, 0 1px 2px #000a !important;
+}
+html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible) :is(i,svg,[class*="__icon"]) {
+  color: #a4ffeb !important;
+  filter: drop-shadow(0 0 4px #48e6c6b0);
+}
+html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)):not(:disabled):not([aria-disabled="true"]):not(.disabled):focus-visible {
+  outline: 1px solid #83e9d4 !important;
+  outline-offset: -2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)) { transition: none !important; }
+}
