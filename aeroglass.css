@@ -1,4 +1,4 @@
-/* LST AeroGlass | Revision 7 (0.7.0) — luminous secondary navigation; native CSS-only class detection
+/* LST AeroGlass | Revision 8 (0.8.0) — luminous chat rail navigation; native CSS-only class detection
  * Detects the authenticated account's inline class colour in .top-nav__username.
  * No userscript, request, username, or site modification required.
  * Unknown or absent account markers fall back to the Torrent Moderator palette.
@@ -2031,7 +2031,7 @@ html body :is(.form__button--filled, .form__button--outlined,
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
-  .chatV2__railButton, .pagination__link,
+  .pagination__link,
   button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])) {
   background-color: var(--ag-p-171d22) !important;
   background-image:
@@ -2076,7 +2076,7 @@ html body :is(.form__button--filled, .form__button--outlined,
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
-  .chatV2__railButton, .pagination__link,
+  .pagination__link,
   button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible) {
   --ag-light-level: 1;
   color: #fff !important;
@@ -2119,7 +2119,7 @@ html body ::selection { background: var(--ag-p-247766); color: #fff; }
   li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
   .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
   .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
-  .chatV2__railButton, .pagination__link,
+  .pagination__link,
   button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])) {
     transition: none !important;
   }
@@ -2181,12 +2181,12 @@ html body :is(.top-nav__dropdown ul,.top-nav--left__list-item ul,.top-nav--left_
 html body :is(.top-nav__dropdown ul,.top-nav--left__list-item ul) li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)) {
   margin-block: 2px;
 }
-html body :is(.nav-tab--active__link,.nav-tab__link[aria-current="page"],.chatV2__railButton.is-active,
+html body :is(.nav-tab--active__link,.nav-tab__link[aria-current="page"],
   .top-nav--left__list-item > a[aria-current="page"],li.top-nav__dropdown > a[aria-expanded="true"]) {
   --ag-light-level: .25;
   border-color: var(--ag-p-4aa99b) !important;
 }
-html body :is(.chatV2__railButton.is-active,.top-nav--left__list-item > a[aria-current="page"],li.top-nav__dropdown > a[aria-expanded="true"]):is(:hover,:focus-visible) {
+html body :is(.top-nav--left__list-item > a[aria-current="page"],li.top-nav__dropdown > a[aria-expanded="true"]):is(:hover,:focus-visible) {
   --ag-light-level: 1;
 }
 /* Explicitly labelled moderation buttons: only paint, never change handlers. */
@@ -2356,4 +2356,41 @@ html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link,
 }
 @media (prefers-reduced-motion: reduce) {
   html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab) { transition: none !important; }
+}
+
+
+/* REV 8 — ChatV2 rail: navigation, not physical glass action buttons.
+   Applies to both expanded and collapsed channel/DM shortcuts. Keep native
+   dimensions, alignment, overflow, badge styling, and click behaviour. */
+html body :is(#ag-rail-cascade, .chatV2__railButton) {
+  --ag-light-level: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: color .22s ease, text-shadow .28s ease, background-color .22s ease !important;
+}
+/* Selected channel remains identifiable independently of hover. */
+html body :is(#ag-rail-cascade, .chatV2__railButton):is(.is-active,[aria-current="page"],[aria-current="true"],[aria-selected="true"],[aria-pressed="true"]) {
+  background: var(--ag-p-1d5b5140) !important;
+  color: var(--ag-p-dafff6) !important;
+  text-shadow: 0 0 4px var(--ag-p-48e6c6b0), 0 0 9px var(--ag-p-19af9560) !important;
+}
+html body :is(#ag-rail-cascade, .chatV2__railButton):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible) {
+  background: var(--ag-p-1d5b5140) !important;
+  color: var(--ag-p-dafff6) !important;
+  text-shadow: 0 0 3px var(--ag-p-d1fff5a0), 0 0 8px var(--ag-p-48e6c6d9), 0 0 15px var(--ag-p-19af9590), 0 1px 2px #000a !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Text shadows inherit: don't make unread counts glow with the label. */
+html body :is(#ag-rail-cascade, .chatV2__railButton) :is([class*="badge" i],[class*="unread" i],[class*="count" i]) {
+  text-shadow: none !important;
+}
+html body :is(#ag-rail-cascade, .chatV2__railButton):focus-visible {
+  outline: 1px solid var(--ag-jade-bright) !important;
+  outline-offset: -2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#ag-rail-cascade, .chatV2__railButton) { transition: none !important; }
 }
