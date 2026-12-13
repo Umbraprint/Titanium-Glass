@@ -1,0 +1,383 @@
+/* LST AeroGlass | Revision 2 (0.2.0)
+ * Vista Aero-inspired external CSS for Galactic / Standard.
+ * Standalone replacement for Imperial Titanium Rev1; no imports or images.
+ * Native layout, rank colours, status meanings and seasonal art are retained.
+ * LST-specific selectors checked against the existing theme; live DOM unverified.
+ */
+@property --ag-light-level {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+:root, html body {
+  color-scheme: dark;
+  --ag-bg: #0a1116;
+  --ag-panel: #142127;
+  --ag-raised: #263d43;
+  --ag-recess: #0b151b;
+  --ag-border: #557579;
+  --ag-divider: #ffffff13;
+  --ag-text: #e7edf2;
+  --ag-muted: #b7c1ca;
+  --ag-jade: #19af95;
+  --ag-jade-bright: #83e9d4;
+  --ag-gold: #d6b581;
+  --ag-radius: 6px;
+  --ag-glass-rgb: 56, 230, 200;
+  --ag-glass-base: #28444b;
+  --ag-glass-rim: #68888e;
+  --ag-frame: linear-gradient(126deg, #d9ffff22 0%, #b4ebff0a 21%, transparent 22%, transparent 44%, #b4ebff0e 45%, transparent 67%), linear-gradient(180deg, #41666bba, #233c4390 48%, #12282dcc);
+  --ag-titlebar: linear-gradient(180deg, #b9e8e43b 0%, #8ab8bf18 46%, #0c202a40 48%, #1a3b3e50 100%), linear-gradient(115deg,#314a50e8,#142d35e8 65%,#23484be8);
+  --ag-surface: linear-gradient(135deg,#182a30,#101c23 75%);
+  --ag-frame-shadow: inset 0 1px #e6ffff55, inset 0 0 0 1px #a5e3e918, 0 5px 18px #0008;
+  --body-bg: var(--ag-bg);
+  --body-fg: var(--ag-text);
+  --panel-bg: var(--ag-panel);
+  --panel-fg: var(--ag-text);
+  --panel-head-bg: var(--ag-raised);
+  --panel-head-fg: var(--ag-gold);
+  --dialog-bg: var(--ag-panel);
+  --dialog-head-bg: var(--ag-raised);
+  --dialog-head-fg: var(--ag-gold);
+  --top-nav-bg: var(--ag-panel);
+  --top-nav-dropdown-menu-bg: var(--ag-panel);
+  --secondary-nav-bg: var(--ag-panel);
+  --color-links: var(--ag-jade-bright);
+  --color-links-hover: #c3fff1;
+  --breadcrumb-fg: var(--ag-muted);
+  --breadcrumb-active-fg: var(--ag-text);
+  --breadcrumb-hover-fg: var(--ag-jade-bright);
+  --quick-search-bg: var(--ag-recess);
+  --quick-search-fg: var(--ag-text);
+  --quick-search-selector-fg: var(--ag-muted);
+  --quick-search-result-hover-bg: #233e43;
+  --quick-search-selector-hover-bg: #233e43;
+  --compact-search-bg: var(--ag-panel);
+  --top-nav-dropdown-menu-item-hover-bg: #233e43;
+  --top-nav-dropdown-hover-bg: #233e43;
+  --top-nav-icon-bar-icon-bg: var(--ag-recess);
+  --top-nav-icon-bar-icon-hover-bg: #233e43;
+  --top-nav-icon-bar-icon-hover-fg: var(--ag-jade-bright);
+  --top-nav-dropdown-menu-item-icon-bg: var(--ag-recess);
+  --torrent-card-bg: var(--ag-panel);
+  --torrent-card-head-bg: var(--ag-raised);
+  --torrent-group-bg: var(--ag-panel);
+  --torrent-group-header-bg: var(--ag-raised);
+  --torrent-group-text-muted: var(--ag-muted);
+  --torrent-row-format-bg: var(--ag-recess);
+  --torrent-row-sticky-bg: #2b3335;
+  --data-table-tr-odd-bg: #142127;
+  --data-table-tr-even-bg: #18282e;
+  --data-table-tr-hover-bg: #21403f;
+  --data-table-th-bg: var(--ag-raised);
+  --key-value-odd-bg: #142127;
+  --key-value-even-bg: #18282e;
+  --chatbox-users-bg: var(--ag-panel);
+  --chatbox-message-bg: transparent;
+  --chatv2-bg: var(--ag-panel);
+  --post-bg: var(--ag-panel);
+  --post-aside-bg: var(--ag-raised);
+  --post-toolbar-bg: var(--ag-recess);
+  --post-toolbar-hover-bg: #233e43;
+  --post-toolbar-hover-fg: var(--ag-jade-bright);
+  --bbcode-input-body-bg: var(--ag-recess);
+  --bbcode-input-header-bg: var(--ag-raised);
+  --bbcode-rendered-canvas-subtle: var(--ag-raised);
+  --label-fg: var(--ag-muted);
+  --label-fg-active: var(--ag-jade-bright);
+  --option-bg: var(--ag-panel);
+  --paginate-bg: var(--ag-recess);
+  --paginate-bg-hover: #233e43;
+  --paginate-bg-current: #19493e;
+  --paginate-fg: var(--ag-text);
+  --paginate-divider: var(--ag-border);
+  --secondary-nav-tab-hover-text-decoration: underline var(--ag-jade) 2px;
+  --article-card-bg: var(--ag-panel);
+  --achievement-bg: var(--ag-panel);
+  --collectible-card-bg: var(--ag-panel);
+  --mediahub-card-bg: var(--ag-panel);
+  --meta-popup-bg: var(--ag-panel);
+  --user-stat-card-bg: var(--ag-panel);
+  --subforum-listing-odd-bg: var(--ag-panel);
+  --playlist-card-missing-image-bg: var(--ag-raised);
+  --playlist-card-missing-image-fg: var(--ag-muted);
+  --donation-background-color: var(--ag-panel);
+  --donation-border-color: var(--ag-border);
+  --meter-bg: var(--ag-recess);
+  --alert-bg: var(--ag-panel);
+  --notification-unread: var(--ag-jade-bright);
+  accent-color: var(--ag-jade);
+  scrollbar-color: #5c797d #0b151b;
+}
+html body {
+  background-color: var(--ag-bg) !important;
+  background-image: radial-gradient(ellipse at 12% 0%, #174b455e, transparent 57%), radial-gradient(ellipse at 95% 100%, #263e4a77, transparent 65%) !important;
+  background-attachment: fixed !important;
+  color: var(--ag-text);
+}
+/* Framework. No sizing, display, overflow or positioning overrides. */
+html body :is(.top-nav, .secondary-nav, .footer, footer.footer) {
+  background: var(--ag-titlebar) !important;
+  border-color: var(--ag-border) !important;
+  box-shadow: var(--ag-frame-shadow) !important;
+}
+html body :is(.top-nav,.secondary-nav) { border-bottom-color: #a68b60 !important; }
+html body :is(.panelV2, .panel, .torrent-card, .forum-category, .article-card,
+  .user-profile-card__meta, .user-stat-card, .achievement, .compact-search,
+  .post, .forum-form, .pm-thread__header, .report-show-toolbar, dialog, .modal-content) {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+  box-shadow: var(--ag-frame-shadow) !important;
+  border-radius: var(--ag-radius);
+}
+html body :is(.panel__header, .panel__heading, .panel-heading, .torrent-card__header,
+  .dialog__header, .modal-header, .bbcode-input__header, #chatbox_header) {
+  background: var(--ag-titlebar) !important;
+  border-bottom: 1px solid #a68b6077 !important;
+  box-shadow: inset 0 1px #ffffff14;
+}
+html body :is(.panel__heading, .panel-heading > h2, .panel__header > h2, .panel__header > h3,
+  .dialog__heading, .modal-title, .torrent-card__header > h2) {
+  color: var(--ag-gold) !important;
+  text-shadow: 0 1px 2px #0009;
+}
+html body :is(.panel__footer, .torrent-card__footer, .post__aside, .post__toolbar,
+  .chatroom__users, .chatroom__new-message, .bbcode-input__icon-bar) {
+  background-color: #14242a !important;
+  border-color: var(--ag-divider) !important;
+}
+/* Readable popups; no clipping or positioning changes. */
+html body :is(.top-nav__dropdown ul, ul.nav-tab-menu__items, .quick-search__results,
+  ul.meta__dropdown, .dropdown-menu, .select2-dropdown, .tippy-box) {
+  background: var(--ag-surface) !important;
+  border-color: var(--ag-border) !important;
+  box-shadow: 0 8px 22px #0009;
+}
+/* Tables: keep row striping understated; leave category/status colours intact. */
+html body .data-table th { background: var(--ag-titlebar) !important; border-bottom-color: #a68b6077 !important; }
+html body .data-table :is(td, th) { border-color: var(--ag-divider); }
+html body .data-table tbody tr:not([class*="sticky"]):hover { background-color: var(--data-table-tr-hover-bg); }
+html body :is(.chatbox-message, .chatV2__message) { border-color: var(--ag-divider); }
+html body :is(.chatbox-message, .chatV2__message):hover { background-color: #19af9509; }
+/* Recessed fields. Do not skin checkboxes, file picker, radios or hidden inputs. */
+html body :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"],
+  input[type="email"], input[type="number"], input[type="url"], input[type="date"],
+  input[type="datetime-local"], input[type="time"], textarea, select, .quick-search__input,
+  .form__text, .form__textarea, .form__select) {
+  background-color: var(--ag-recess) !important;
+  color: var(--ag-text) !important;
+  border-color: #55777b !important;
+  box-shadow: inset 0 2px 6px #0007;
+  color-scheme: dark;
+}
+html body :is(input,textarea)::placeholder { color: #a5afb8; opacity: 1; }
+html body :is(input,textarea,select):focus-visible { outline: 2px solid var(--ag-jade-bright); outline-offset: 1px; }
+html body select option { background: var(--ag-panel); color: var(--ag-text); }
+/* GLASS ENGINE. Layered backgrounds rather than pseudo-elements: works on inputs,
+   links and buttons without changing positioning, icon geometry or hit areas.
+   A radial internal emitter grows from the bottom. Its bright core stays below
+   the label so white text remains readable. CSS custom-property interpolation
+   produces a real fade in current browsers; older browsers still light up. */
+html body :is(.form__button--filled, .form__button--outlined,
+  .form__button:not(.form__button--text):not(.form__standard-icon-button),
+  .btn, button[type="submit"], input[type="submit"], input[type="button"],
+  .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab,
+  .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav__dropdown ul li > button.top-nav--right__link,
+  .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
+  .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
+  .chatV2__railButton, .pagination__link,
+  button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])) {
+  background-color: #171d22 !important;
+  background-image:
+    linear-gradient(180deg, #e1faff42 0%, #b3e2ed10 46%, #07191d55 48%, #3b5b6330 100%),
+    radial-gradient(ellipse at 50% 112%, rgba(var(--ag-glass-rgb), calc(.94 * var(--ag-light-level))) 0%, rgba(var(--ag-glass-rgb), calc(.68 * var(--ag-light-level))) 30%, rgba(var(--ag-glass-rgb), calc(.18 * var(--ag-light-level))) 60%, transparent 90%),
+    linear-gradient(145deg, var(--ag-glass-base), #141a1f 85%) !important;
+  color: #f1f5f7 !important;
+  border: 1px solid var(--ag-glass-rim) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow: inset 0 1px #e1ffff80, inset 0 -1px #c1e8e32b, 0 3px 7px #0007 !important;
+  text-shadow: 0 1px 3px #000;
+  transition: --ag-light-level .30s ease, box-shadow .30s ease, border-color .30s ease, color .20s ease !important;
+}
+/* Jade: native primary/filled and download actions. */
+html body :is(.form__button--filled, .btn-primary, .btn-success, button[type="submit"],
+  input[type="submit"], .nav-tab--active__link, .ag-glass--jade,
+  a.form__button[href*="/torrents/download/"]) {
+  --ag-glass-rgb: 45, 255, 207;
+  --ag-glass-base: #175c50;
+  --ag-glass-rim: #429786;
+}
+/* Champagne and ruby: explicit semantic controls only. */
+html body :is(.btn-warning, .ag-glass--gold, .form__button[href*="/dashboard/reports"]) {
+  --ag-glass-rgb: 255, 205, 127;
+  --ag-glass-base: #655236;
+  --ag-glass-rim: #b49a70;
+}
+html body :is(.btn-danger, .form__button--danger, .ag-glass--ruby) {
+  --ag-glass-rgb: 255, 90, 110;
+  --ag-glass-base: #71343e;
+  --ag-glass-rim: #a96a73;
+}
+html body :is(.nav-tab--active__link, .nav-tab__link[aria-current="page"], .secondary-nav__tab[aria-current="page"], .ag-glass[aria-pressed="true"]) {
+  --ag-light-level: .24;
+  border-color: var(--ag-jade) !important;
+}
+html body :is(.form__button--filled, .form__button--outlined,
+  .form__button:not(.form__button--text):not(.form__standard-icon-button),
+  .btn, button[type="submit"], input[type="submit"], input[type="button"],
+  .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab,
+  .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav__dropdown ul li > button.top-nav--right__link,
+  .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
+  .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
+  .chatV2__railButton, .pagination__link,
+  button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible) {
+  --ag-light-level: 1;
+  color: #fff !important;
+  border-color: rgba(var(--ag-glass-rgb), .93) !important;
+  box-shadow: inset 0 1px 2px #ffffffaa, inset 0 -3px 12px rgba(var(--ag-glass-rgb), .65),
+    inset 0 0 13px rgba(var(--ag-glass-rgb), .13), 0 0 8px rgba(var(--ag-glass-rgb), .57),
+    0 5px 21px rgba(var(--ag-glass-rgb), .27), 0 4px 8px #0008 !important;
+  text-shadow: 0 1px 3px #000, 0 0 5px #0009;
+}
+html body :is(.form__button, .form__button--filled, .form__button--outlined, .btn,
+  button[type="submit"], input[type="submit"], .ag-glass):not(:disabled):not([aria-disabled="true"]):not(.disabled):active {
+  box-shadow: inset 0 2px 6px #000a, inset 0 -2px 8px rgba(var(--ag-glass-rgb,56,230,200), .35) !important;
+}
+html body :is(.form__button, .form__button--filled, .form__button--outlined, .btn,
+  button[type="submit"], input[type="submit"], .ag-glass):is(:disabled,[aria-disabled="true"],.disabled) {
+  --ag-light-level: 0;
+  opacity: .58;
+  cursor: not-allowed;
+}
+/* Text/icon-only controls remain compact: a small light halo, not a new box. */
+html body :is(.form__button--text, .form__standard-icon-button):not(:disabled):not([aria-disabled="true"]):hover {
+  color: var(--ag-jade-bright) !important;
+  text-shadow: 0 0 7px #19af9588;
+}
+html body :is(.form__button, .form__button--filled, .form__button--outlined, .btn,
+  .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab, .ag-glass):focus-visible {
+  outline: 2px solid var(--ag-jade-bright) !important;
+  outline-offset: 2px;
+}
+/* Preserve userclass colours: no global anchor, username or icon recolouring.
+   A shadow improves edge definition without replacing the native colour. */
+html body :is(.user-tag__link, .chatV2__author, .chatV2__username, .chatroom-users__user-link) {
+  text-shadow: 0 1px 2px #000b;
+}
+html body ::selection { background: #247766; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.form__button, .form__button--filled, .form__button--outlined, .btn,
+    button[type="submit"], input[type="submit"], input[type="button"], .nav-tab__link,
+    .nav-tab--active__link, .secondary-nav__tab, .pagination a, .paginate__link, .ag-glass, .top-nav--left__list-item > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  li.top-nav__dropdown > a:not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link),
+  .top-nav__dropdown ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav--left__list-item ul li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)),
+  .top-nav__dropdown ul li > button.top-nav--right__link,
+  .top-nav [class*="top-nav--right__icon-link"]:not(:has(img)),
+  .chatV2__header button, .chatV2__composer button, .chatV2__railHeader button, .chatV2__membersHeader button,
+  .chatV2__railButton, .pagination__link,
+  button:is([title^="Approve" i],[aria-label^="Approve" i],[title^="Hold" i],[aria-label^="Hold" i],[title^="Reject" i],[aria-label^="Reject" i],[title^="Pause" i],[aria-label^="Pause" i])) {
+    transition: none !important;
+  }
+}
+
+/* Aero frame treatment: optical highlights, not metal grain. */
+html body :is(.top-nav,.secondary-nav,.profile-hero,.profile-stat-card,.profile-mini-stat,
+  .panelV2,.panel,.profile-section,.profile-staff-section,.torrent-section,.torrent-meta__container,
+  .chatV2,.chatV2__layout,.chatbox,.user-stat-card,.dialog,dialog:not(.advent)) {
+  background: var(--ag-frame) !important;
+  border-color: #83b3b577 !important;
+  box-shadow: var(--ag-frame-shadow) !important;
+}
+html body :is(.top-nav,.secondary-nav) { border-bottom-color: #b7d4cb80 !important; }
+html body :is(.panel__body,.torrent-card__body,.data-table-wrapper,.profile-hero__meta) {
+  background: var(--ag-surface) !important;
+  border-color: #779da336 !important;
+}
+html body :is(.panel__header,.panel__heading,.panel-heading,.chatV2__header,.chatV2__railHeader,
+  .chatV2__membersHeader,.chatV2__columnHeader,.chatV2__sidebarBrand,.chatV2__composer,.chatV2__footerDock,.chatV2__toolbar) {
+  background: var(--ag-titlebar) !important;
+  border-color: #9dc5c24d !important;
+  box-shadow: inset 0 1px #d9ffff35 !important;
+}
+html body :is(.chatV2__columnHeaderTitle,.chatV2__sidebarBrandTitle,.panel__heading,.profile-section__title) {
+  color: var(--ag-gold) !important;
+  text-shadow: 0 1px 3px #000;
+}
+html body :is(.chatV2__rail,.chatV2__sidebar,.chatV2__members,.chatV2__memberList,.chatV2__railList) {
+  background: linear-gradient(150deg,#233a40,#15252c 75%) !important;
+  border-color: #89afb447 !important;
+}
+html body :is(.chatV2__messages,.chatV2__messageList,.chatV2__feed) {
+  background: var(--ag-surface) !important;
+  border-color: #89afb447 !important;
+}
+html body .chatV2__composer :is([contenteditable="true"],textarea,input:not([type]),input[type="text"]) {
+  background: #0a151b !important;
+  color: var(--ag-text) !important;
+  border-color: #63878b !important;
+  box-shadow: inset 0 2px 6px #0009 !important;
+}
+html body .chatV2, html body .chatV2__layout, html body [class*="chatV2__"] {
+  --chatv2-accent: var(--ag-jade);
+  --chatv2-accent-fg: #071d19;
+  --chatv2-bg: var(--ag-panel);
+}
+html body :is(.top-nav__dropdown ul,.top-nav--left__list-item ul,.top-nav--left__dropdown,ul.nav-tab-menu__items) {
+  background: linear-gradient(145deg,#2c454ceF,#14262eeF 65%) !important;
+  border-color: #8eb3b68c !important;
+  box-shadow: inset 0 1px #ffffff38,0 8px 26px #000a !important;
+}
+/* Blur only dropdown glass. Opaque fallback above works without backdrop-filter. */
+@supports (backdrop-filter: blur(12px)) {
+  html body :is(.top-nav__dropdown ul,.top-nav--left__list-item ul,.top-nav--left__dropdown,ul.nav-tab-menu__items) {
+    backdrop-filter: blur(12px) saturate(130%);
+  }
+}
+html body :is(.top-nav__dropdown ul,.top-nav--left__list-item ul) li > a:not(.top-nav__username):not(.user-tag__link):not(:has(.user-tag)) {
+  margin-block: 2px;
+}
+html body :is(.nav-tab--active__link,.nav-tab__link[aria-current="page"],.chatV2__railButton.is-active,
+  .top-nav--left__list-item > a[aria-current="page"],li.top-nav__dropdown > a[aria-expanded="true"]) {
+  --ag-light-level: .25;
+  border-color: #4aa99b !important;
+}
+html body :is(.chatV2__railButton.is-active,.top-nav--left__list-item > a[aria-current="page"],li.top-nav__dropdown > a[aria-expanded="true"]):is(:hover,:focus-visible) {
+  --ag-light-level: 1;
+}
+/* Explicitly labelled moderation buttons: only paint, never change handlers. */
+html body button:is([title^="Approve" i],[aria-label^="Approve" i]) {
+  --ag-glass-rgb: 45,255,207; --ag-glass-base:#175c50; --ag-glass-rim:#429786;
+}
+html body button:is([title^="Hold" i],[aria-label^="Hold" i],[title^="Pause" i],[aria-label^="Pause" i]) {
+  --ag-glass-rgb: 255,205,127; --ag-glass-base:#655236; --ag-glass-rim:#b49a70;
+}
+html body button:is([title^="Reject" i],[aria-label^="Reject" i]) {
+  --ag-glass-rgb: 255,90,110; --ag-glass-base:#71343e; --ag-glass-rim:#a96a73;
+}
+html body :is(.top-nav,.secondary-nav,.chatV2) {
+  --top-nav-link-hover-fg: #c3fff1;
+  --top-nav-link-hover-bg: #1d5b5140;
+  --top-nav-link-underline: linear-gradient(90deg,transparent,#19af95,transparent);
+  --top-nav-menu-item-hover-bg: #1d5b5140;
+  --ui-focus-ring-color: #83e9d4;
+}
+html body :is(.top-nav--left__list-item > a,li.top-nav__dropdown > a,.chatV2__header button,.chatV2__composer button):focus-visible {
+  outline: 2px solid #83e9d4 !important; outline-offset: 2px;
+}
+html body ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg,#263a43,#739194 48%,#2b4248);
+  border-radius: 6px; border: 2px solid #111f26;
+}
+html body ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg,#245b54,#6bdeca,#285b53); }
+
+/* Disabled controls never retain the selected-state emitter. */
+html body :is(button,input,a,[role="button"]):is(:disabled,[aria-disabled="true"],.disabled) { --ag-light-level: 0 !important; }
