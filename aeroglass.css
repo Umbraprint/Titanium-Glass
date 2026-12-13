@@ -1,4 +1,4 @@
-/* LST AeroGlass | Revision 6 (0.6.0) — native CSS-only class detection
+/* LST AeroGlass | Revision 7 (0.7.0) — luminous secondary navigation; native CSS-only class detection
  * Detects the authenticated account's inline class colour in .top-nav__username.
  * No userscript, request, username, or site modification required.
  * Unknown or absent account markers fall back to the Torrent Moderator palette.
@@ -2321,4 +2321,39 @@ html body :is(#ag-nav-cascade, .top-nav) :is(.top-nav--left__list-item > a, .top
 }
 @media (prefers-reduced-motion: reduce) {
   html body :is(#ag-nav-cascade, .top-nav) :is(.top-nav--left__list-item > a, .top-nav--left__list-item > button, li.top-nav__dropdown > a, li.top-nav__dropdown > button, [class*="top-nav--right__icon-link"]) { transition: none !important; }
+}
+
+
+/* REV 7 — Secondary/profile navigation: same luminous labels as Rev 4.
+   Override the old glass-button engine only on navigation tabs, not action
+   buttons or the dropdown menu entries already covered by Rev 3.
+   The reserved nonmatching ID raises cascade specificity without DOM changes. */
+html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab):not(:is(ul.nav-tab-menu__items *, [role="menu"] *, .dropdown-menu *)) {
+  --ag-light-level: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+  text-decoration: none !important;
+  text-shadow: 0 1px 2px #0009 !important;
+  transition: color .22s ease, text-shadow .28s ease !important;
+}
+/* The current tab stays gently lit; hover has the stronger class-colour halo. */
+html body :is(#ag-secondary-nav-cascade, .nav-tab--active__link, .nav-tab__link[aria-current="page"], .secondary-nav__tab[aria-current="page"], .secondary-nav__tab.is-active):not(:is(ul.nav-tab-menu__items *, [role="menu"] *, .dropdown-menu *)) {
+  color: var(--ag-p-dafff6) !important;
+  text-shadow: 0 0 4px var(--ag-p-48e6c6b0), 0 0 9px var(--ag-p-19af9560), 0 1px 2px #000a !important;
+}
+html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab):not(:is(ul.nav-tab-menu__items *, [role="menu"] *, .dropdown-menu *)):not(:disabled):not([aria-disabled="true"]):not(.disabled):is(:hover,:focus-visible,[aria-expanded="true"]) {
+  color: var(--ag-p-dafff6) !important;
+  text-shadow: 0 0 3px var(--ag-p-d1fff5a0), 0 0 8px var(--ag-p-48e6c6d9), 0 0 15px var(--ag-p-19af9590), 0 1px 2px #000a !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab):not(:is(ul.nav-tab-menu__items *, [role="menu"] *, .dropdown-menu *)):focus-visible {
+  outline: 1px solid var(--ag-p-83e9d4) !important;
+  outline-offset: -2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#ag-secondary-nav-cascade, .nav-tab__link, .nav-tab--active__link, .secondary-nav__tab) { transition: none !important; }
 }
