@@ -1,4 +1,4 @@
-/* LST AeroGlass | Revision 3 (0.3.0)
+/* LST AeroGlass | Revision 4 (0.4.0)
  * Vista Aero-inspired external CSS for Galactic / Standard.
  * Standalone replacement for Imperial Titanium Rev1; no imports or images.
  * Native layout, rank colours, status meanings and seasonal art are retained.
@@ -409,4 +409,71 @@ html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item
 }
 @media (prefers-reduced-motion: reduce) {
   html body :is(#ag-menu-cascade, .top-nav__dropdown ul, .top-nav--left__list-item ul, ul.nav-tab-menu__items, .top-nav :is([role="menu"], .dropdown-menu, [class*="dropdown-menu"], [class*="dropdown__menu"])) :is(a,button,[role="menuitem"]):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:has(img)) { transition: none !important; }
+}
+
+
+/* REV 4 — top navigation: luminous text and icons on one continuous Aero bar.
+   Keep native layout, hit areas, notification counters, logo/gift artwork,
+   dropdown geometry and all ordinary glass action buttons. */
+html body .top-nav {
+  --top-nav-link-hover-bg: transparent;
+  --top-nav-dropdown-hover-bg: transparent;
+  --top-nav-icon-bar-icon-bg: transparent;
+  --top-nav-icon-bar-icon-hover-bg: transparent;
+  --top-nav-link-hover-fg: #dafff6;
+  --top-nav-icon-bar-icon-hover-fg: #dafff6;
+}
+html body :is(#ag-nav-cascade, .top-nav) :is(
+  .top-nav--left__list-item > a,
+  .top-nav--left__list-item > button,
+  li.top-nav__dropdown > a,
+  li.top-nav__dropdown > button,
+  [class*="top-nav--right__icon-link"]
+):not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *, [role="menu"] *, .dropdown-menu *, [class*="dropdown-menu"] *, [class*="dropdown__menu"] *)) {
+  --ag-light-level: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: 0 1px 2px #0009 !important;
+  transition: color .22s ease, text-shadow .28s ease, background-color .22s ease !important;
+}
+/* Use the same glowing label as Rev 3; no box or perimeter glow. */
+html body :is(#ag-nav-cascade, .top-nav) :is(
+  .top-nav--left__list-item > a,
+  .top-nav--left__list-item > button,
+  li.top-nav__dropdown > a,
+  li.top-nav__dropdown > button,
+  [class*="top-nav--right__icon-link"]
+):not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *, [role="menu"] *, .dropdown-menu *, [class*="dropdown-menu"] *, [class*="dropdown__menu"] *)):not(:disabled):not([aria-disabled="true"]):not(.disabled):not(:has(img)):is(:hover,:focus-visible,[aria-expanded="true"],[aria-current="page"]) {
+  color: #dafff6 !important;
+  text-shadow: 0 0 3px #d1fff5a0, 0 0 8px #48e6c6d9, 0 0 15px #19af9590, 0 1px 2px #000a !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Icon halos follow the shape of the glyph, not the control rectangle.
+   Do not target badge containers or artwork. */
+html body :is(#ag-nav-cascade, .top-nav) :is(
+  .top-nav--left__list-item > a,
+  .top-nav--left__list-item > button,
+  li.top-nav__dropdown > a,
+  li.top-nav__dropdown > button,
+  [class*="top-nav--right__icon-link"]
+):not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link):not(.user-tag):not(:has(.user-tag)):not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *, [role="menu"] *, .dropdown-menu *, [class*="dropdown-menu"] *, [class*="dropdown__menu"] *)):not(:disabled):not([aria-disabled="true"]):not(.disabled):not(:has(img)):is(:hover,:focus-visible,[aria-expanded="true"],[aria-current="page"]) :is(i,svg):not([class*="badge"]):not([class*="count"]) {
+  filter: drop-shadow(0 0 4px #48e6c6b0) drop-shadow(0 0 7px #19af9560);
+}
+/* Keep the existing Donate accent instead of recolouring it jade. */
+html body :is(#ag-nav-cascade#ag-donate-cascade, .top-nav) :is(.top-nav--left__list-item > a, li.top-nav__dropdown > a)[href*="donat" i]:not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *)) {
+  color: #df9298 !important;
+}
+html body :is(#ag-nav-cascade#ag-donate-cascade, .top-nav) :is(.top-nav--left__list-item > a, li.top-nav__dropdown > a)[href*="donat" i]:not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *)):is(:hover,:focus-visible) {
+  color: #ffe3e5 !important;
+  text-shadow: 0 0 4px #ffd5d5a0, 0 0 9px #ed8b96d0, 0 0 15px #c9586880, 0 1px 2px #000a !important;
+}
+html body :is(#ag-nav-cascade, .top-nav) :is(.top-nav--left__list-item > a, .top-nav--left__list-item > button, li.top-nav__dropdown > a, li.top-nav__dropdown > button, [class*="top-nav--right__icon-link"]):not(.top-nav__branding):not(.top-nav__username):not(.user-tag__link):not(:is(.top-nav__dropdown ul *, .top-nav--left__list-item ul *)):focus-visible {
+  outline: 1px solid #83e9d4 !important;
+  outline-offset: -2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#ag-nav-cascade, .top-nav) :is(.top-nav--left__list-item > a, .top-nav--left__list-item > button, li.top-nav__dropdown > a, li.top-nav__dropdown > button, [class*="top-nav--right__icon-link"]) { transition: none !important; }
 }
